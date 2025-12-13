@@ -1,4 +1,19 @@
 package Community.Enums;
 
-public class RequestType {
+public enum RequestType {
+    PLUMBING("Hydraulika"),
+    ELECTRICAL("Elektryka"),
+    HEATING("Ogrzewanie"),
+    ELEVATOR("Winda"),
+    OTHER("Inne");
+
+    private final String translation;
+
+    RequestType(String translation) {
+        this.translation = translation;
+    }
+
+    public String getTranslation() {
+        return translation;
+    }
 }

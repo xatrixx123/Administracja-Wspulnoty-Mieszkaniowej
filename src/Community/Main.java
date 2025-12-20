@@ -6,7 +6,6 @@ import Community.Enums.*;
 import java.util.Scanner;
 
 public class Main {
-
     public static void main(String[] args) {
 
         HousingCommunity community = new HousingCommunity();
@@ -24,15 +23,18 @@ public class Main {
 
         while (running) {
             System.out.println("\n1. Dodaj mieszkanie");
-            System.out.println("2. Znajdź mieszkanie");
-            System.out.println("3. Usuń mieszkanie");
-            System.out.println("4. Zakończ");
+            System.out.println("2. Dodaj płatność do mieszkania");
+            System.out.println("3. Dodaj zgłoszenie serwisowe");
+            System.out.println("4. Znajdź mieszkanie");
+            System.out.println("5. Usuń mieszkanie");
+            System.out.println("6. Zakończ");
             System.out.print("Wybór: ");
 
             int choice = scanner.nextInt();
             scanner.nextLine();
 
             switch (choice) {
+
                 case 1 -> {
                     System.out.print("Numer mieszkania: ");
                     int number = scanner.nextInt();
@@ -52,6 +54,61 @@ public class Main {
                 }
 
                 case 2 -> {
+                    System.out.print("Numer mieszkania: ");
+                    int number = scanner.nextInt();
+                    scanner.nextLine();
+
+                    Apartment apartment = community.findApartment(number);
+                    if (apartment != null) {
+                        System.out.println("Wybierz metodę płatności:");
+                        System.out.println("1. Gotówka");
+                        System.out.println("2. Karta");
+                        System.out.println("3. BLIK");
+                        int paymentChoice = scanner.nextInt();
+                        scanner.nextLine();
+
+                        PaymentType type = switch (paymentChoice) {
+                            case 1 -> PaymentType.CASH;
+                            case 2 -> PaymentType.CARD;
+                            case 3 -> PaymentType.BLIK;
+                            default -> PaymentType.CASH;
+                        };
+
+                        apartment.addPayment(new Payment(type));
+                        System.out.println("Dodano płatność.");
+                    }
+                }
+
+                case 3 -> {
+                    System.out.print("Numer mieszkania: ");
+                    int number = scanner.nextInt();
+                    scanner.nextLine();
+
+                    Apartment apartment = community.findApartment(number);
+                    if (apartment != null) {
+                        System.out.println("Wybierz typ zgłoszenia:");
+                        System.out.println("1. Hydraulika");
+                        System.out.println("2. Elektryka");
+                        System.out.println("3. Ogrzewanie");
+                        System.out.println("4. Winda");
+                        System.out.println("5. Inne");
+                        int requestChoice = scanner.nextInt();
+                        scanner.nextLine();
+
+                        RequestType type = switch (requestChoice) {
+                            case 1 -> RequestType.PLUMBING;
+                            case 2 -> RequestType.ELECTRICAL;
+                            case 3 -> RequestType.HEATING;
+                            case 4 -> RequestType.ELEVATOR;
+                            default -> RequestType.OTHER;
+                        };
+
+                        apartment.addServiceRequest(new ServiceRequest(type));
+                        System.out.println("Dodano zgłoszenie serwisowe.");
+                    }
+                }
+
+                case 4 -> {
                     System.out.print("Podaj numer mieszkania: ");
                     int number = scanner.nextInt();
                     scanner.nextLine();
@@ -64,7 +121,7 @@ public class Main {
                     }
                 }
 
-                case 3 -> {
+                case 5 -> {
                     System.out.print("Podaj numer mieszkania do usunięcia: ");
                     int number = scanner.nextInt();
                     scanner.nextLine();
@@ -73,12 +130,11 @@ public class Main {
                     System.out.println("Usunięto mieszkanie (jeśli istniało).");
                 }
 
-                case 4 -> running = false;
+                case 6 -> running = false;
 
                 default -> System.out.println("Nieprawidłowy wybór.");
             }
         }
-
         scanner.close();
     }
 }
